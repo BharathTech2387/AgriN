@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RegenRoute AI — Regenerative Farm Intelligence</title>
+<style>
+:root{--bg:#f4f7f2;--card:rgba(255,255,255,.78);--ink:#17301f;--muted:#607064;--line:#dce7dc;--green:#2f7d4a;--green2:#72a96f;--gold:#b58a3b;--danger:#b85b45;--shadow:0 18px 50px rgba(31,62,39,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 85% 0,#dfeedd 0,transparent 30%),var(--bg);color:var(--ink)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10;background:rgba(244,247,242,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-.5px;font-size:20px}.brand span{color:var(--green)}
+nav button{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 15px;color:var(--ink);cursor:pointer}
+main{max-width:1240px;margin:auto;padding:42px 5% 70px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
+.heroText{padding:38px 10px}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-4px;margin:14px 0 20px;max-width:760px}
+h1 em{font-style:normal;color:var(--green)}.lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:700px}
+.actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.primary{background:var(--green);color:#fff;border:0;border-radius:14px;padding:14px 20px;font-weight:750;cursor:pointer}.secondary{background:white;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-weight:700;cursor:pointer}
+.farmVisual{min-height:390px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#e9f3e5,#fff);box-shadow:var(--shadow);position:relative;overflow:hidden;padding:26px}
+.sun{position:absolute;width:130px;height:130px;border-radius:50%;right:30px;top:30px;background:#e9d59b;opacity:.55}.hill{position:absolute;left:-10%;right:-10%;bottom:0;height:48%;background:#a9c99b;border-radius:50% 50% 0 0/45% 45% 0 0}.hill2{position:absolute;left:30%;right:-15%;bottom:0;height:38%;background:#78a66f;border-radius:50% 50% 0 0/45% 45% 0 0}.tree{position:absolute;bottom:31%;left:16%;font-size:52px}.tree2{left:28%;bottom:24%;font-size:42px}.field{position:absolute;bottom:0;left:0;right:0;height:34%;background:repeating-linear-gradient(8deg,#577d52 0 12px,#6f935f 12px 24px);opacity:.95}
+.floating{position:absolute;background:rgba(255,255,255,.88);border:1px solid rgba(220,231,220,.9);box-shadow:0 10px 25px rgba(25,55,33,.12);padding:12px 14px;border-radius:15px;backdrop-filter:blur(10px);font-size:13px}.f1{top:28%;left:8%}.f2{top:18%;right:10%}.f3{bottom:15%;right:8%}
+.section{margin-top:55px}.section h2{font-size:30px;margin:0 0 8px}.sectionSub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}.metric{font-size:32px;font-weight:850}.label{font-size:13px;color:var(--muted);margin-top:5px}.bar{height:8px;background:#e5ece3;border-radius:99px;margin-top:15px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.workspace{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}label{font-size:13px;font-weight:700;display:block;margin:14px 0 7px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--green)}
+.route{display:flex;flex-direction:column;gap:12px}.step{display:grid;grid-template-columns:42px 1fr auto;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e3f0e1;color:var(--green);font-weight:800}.step h4{margin:0 0 4px}.step p{margin:0;color:var(--muted);font-size:12px}.impact{font-weight:800;color:var(--green);font-size:12px}
+.insight{margin-top:15px;padding:15px;border-radius:15px;background:#edf5ea;border-left:4px solid var(--green);line-height:1.55;font-size:14px}.warning{background:#fff5e8;border-left-color:var(--gold)}
+.footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.toast{position:fixed;right:22px;bottom:22px;background:#17301f;color:#fff;padding:13px 17px;border-radius:12px;display:none;box-shadow:var(--shadow)}
+@media(max-width:900px){.hero,.workspace{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}h1{letter-spacing:-2px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}main{padding-left:18px;padding-right:18px}nav{padding:0 18px}.heroText{padding:15px 0}}
+</style>
+</head>
+<body>
+<nav><div class="brand">Regen<span>Route</span> AI</div><button onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">Open Planner</button></nav>
+<main>
+<section class="hero">
+<div class="heroText">
+<div class="eyebrow">Regenerative agricultural intelligence</div>
+<h1>Plan the <em>future</em> of your farm.</h1>
+<p class="lead">RegenRoute AI turns soil, climate, crop and economic signals into an adaptive regenerative roadmap — deciding not only <b>what</b> to do, but <b>when</b> and <b>in what order</b>.</p>
+<div class="actions"><button class="primary" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">Build my RegenRoute →</button><button class="secondary" onclick="simulateDemo()">Run climate scenario</button></div>
+</div>
+<div class="farmVisual"><div class="sun"></div><div class="hill"></div><div class="hill2"></div><div class="field"></div><div class="tree">🌳</div><div class="tree tree2">🌳</div><div class="floating f1">🌱 Soil health<br><b>62 / 100</b></div><div class="floating f2">💧 Water resilience<br><b>48 / 100</b></div><div class="floating f3">🐝 Biodiversity<br><b>39 / 100</b></div></div>
+</section>
+
+<section class="section"><h2>Farm regeneration profile</h2><p class="sectionSub">A transparent baseline for the planning engine.</p>
+<div class="grid" id="metrics">
+<div class="card"><div class="metric" id="soil">62</div><div class="label">Soil health</div><div class="bar"><i style="width:62%"></i></div></div>
+<div class="card"><div class="metric" id="water">48</div><div class="label">Water efficiency</div><div class="bar"><i style="width:48%"></i></div></div>
+<div class="card"><div class="metric" id="diversity">35</div><div class="label">Crop diversity</div><div class="bar"><i style="width:35%"></i></div></div>
+<div class="card"><div class="metric" id="regen">50</div><div class="label">Overall regeneration</div><div class="bar"><i style="width:50%"></i></div></div>
+</div></section>
+
+<section class="section workspace" id="planner">
+<div class="panel"><h2>Farm profile</h2><p class="sectionSub">Adjust the constraints and generate a route.</p>
+<label>Farm size (acres)</label><input id="size" type="number" value="5" min="0.5">
+<label>Soil health (0–100)</label><input id="soilInput" type="number" value="62" min="0" max="100">
+<label>Water stress (0–100)</label><input id="waterInput" type="number" value="52" min="0" max="100">
+<label>Crop diversity (0–100)</label><input id="divInput" type="number" value="35" min="0" max="100">
+<label>Rainfall reduction scenario</label><select id="rain"><option value="0">Normal season</option><option value="10">10% lower rainfall</option><option value="25">25% lower rainfall</option><option value="40">40% lower rainfall</option></select>
+<label>Annual regenerative budget (₹)</label><input id="budget" type="number" value="30000" min="0">
+<button class="primary" style="width:100%;margin-top:18px" onclick="generateRoute()">Generate optimal route</button>
+</div>
+<div class="panel"><h2 id="routeTitle">Recommended 4-year route</h2><p class="sectionSub" id="routeSub">A staged plan that balances regeneration, resilience and affordability.</p>
+<div class="route" id="route"></div><div class="insight" id="insight">💡 Start with the lowest-cost foundation practices. The route is designed to improve soil function before adding higher-complexity interventions.</div></div>
+</section>
+
+<section class="section"><h2>Why the route changes</h2><p class="sectionSub">The optimizer weighs farm condition, climate shock and budget together.</p>
+<div class="grid">
+<div class="card"><b>01 · Diagnose</b><p class="label">Convert farm signals into a regeneration profile.</p></div>
+<div class="card"><b>02 · Sequence</b><p class="label">Find the best order instead of recommending everything at once.</p></div>
+<div class="card"><b>03 · Simulate</b><p class="label">Stress-test the route against rainfall and cost shocks.</p></div>
+<div class="card"><b>04 · Learn</b><p class="label">Use farmer feedback and outcomes to refine future routes.</p></div>
+</div></section>
+<div class="footer">RegenRoute AI · Hackathon prototype · Decision support only — agronomic recommendations should be validated locally before field deployment.</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const API = "http://localhost:8000";
+const $ = id => document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function renderRoute(items){
+  $("route").innerHTML = items.map((x,i)=>`<div class="step"><div class="num">${i+1}</div><div><h4>${x.year} · ${x.practice}</h4><p>${x.reason}</p></div><div class="impact">+${x.impact}%</div></div>`).join("");
+}
+function localRoute(){
+  const soil=+$("soilInput").value, water=+$("waterInput").value, div=+$("divInput").value, rain=+$("rain").value, budget=+$("budget").value;
+  let items=[
+    {year:"Year 1",practice:"Residue management + mulch",reason:"Build organic matter and reduce evaporation with a low-cost foundation.",impact:12},
+    {year:"Year 2",practice:"Cover cropping",reason:"Protect soil, improve water retention and support biological activity.",impact:18},
+    {year:"Year 3",practice:"Crop diversification",reason:"Reduce dependency on a single crop and strengthen resilience.",impact:21},
+    {year:"Year 4",practice:"Reduced tillage + agroforestry edge",reason:"Lock in soil structure and expand long-term ecosystem resilience.",impact:25}
+  ];
+  if(water>60 || rain>=25) items[0]={year:"Year 1",practice:"Mulching + water harvesting",reason:"Prioritize water resilience before introducing water-demanding changes.",impact:15};
+  if(soil<45) items[1]={year:"Year 2",practice:"Compost + biological soil restoration",reason:"Address weak soil function before increasing cropping complexity.",impact:20};
+  if(div<30) items[2]={year:"Year 3",practice:"Intercropping + crop rotation",reason:"Increase functional diversity and spread climate and pest risk.",impact:22};
+  if(budget<18000) items=items.map((x,i)=>i===3?{...x,practice:"Reduced tillage",reason:"Lower-cost resilience step selected under the current budget.",impact:20}:x);
+  const score=Math.round((soil+(100-water)+div+(100-rain))/4);
+  $("regen").textContent=score; $("routeTitle").textContent=`Recommended ${items.length}-year route · ${score}/100 baseline`;
+  $("routeSub").textContent=rain?`Route optimized for a ${rain}% rainfall reduction scenario.`:"Route optimized for current-season conditions.";
+  $("insight").innerHTML=`💡 <b>AI reasoning:</b> ${water>60||rain>=25?"Water resilience is the first priority because drought stress changes the sequence.":"Your route begins with foundation soil practices."} ${soil<45?"Low soil health increases the priority of organic matter restoration.":""} ${div<30?"Low crop diversity makes rotation/intercropping a high-value later step.":""}`;
+  renderRoute(items);
+}
+async function generateRoute(){
+  const payload={farm_size:+$("size").value,soil_health:+$("soilInput").value,water_stress:+$("waterInput").value,crop_diversity:+$("divInput").value,rainfall_reduction:+$("rain").value,budget:+$("budget").value};
+  try{
+    const r=await fetch(API+"/api/route",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    if(!r.ok) throw new Error("Backend unavailable");
+    const data=await r.json(); renderRoute(data.route);
+    $("regen").textContent=data.regeneration_score; $("routeTitle").textContent=`Recommended route · ${data.regeneration_score}/100`;
+    $("routeSub").textContent=data.summary; $("insight").innerHTML=`💡 <b>AI reasoning:</b> ${data.reasoning}`;
+    toast("Route generated by backend");
+  }catch(e){localRoute();toast("Demo mode: local optimizer used")}
+}
+function simulateDemo(){
+  $("rain").value="25"; $("waterInput").value="67"; generateRoute();
+  $("planner").scrollIntoView({behavior:"smooth"});
+}
+localRoute();
+</script>
+</body>
+</html>
